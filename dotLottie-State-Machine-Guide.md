@@ -149,6 +149,8 @@ dotLottie.addEventListener('stateMachineNumericInputValueChange', (event) => {
 
 ### Example 1: Click to Play Animation
 
+[**📁 View on CodePen**](https://codepen.io/lottiefiles/pen/dPPEvjo/d34a61cd74a0ab7c9f85e465416d3412)
+
 Simple click interaction that plays an animation on user interaction:
 
 ```javascript
@@ -212,6 +214,8 @@ dotLottie.addEventListener("load", () => {
 ```
 
 ### Example 2: Hover In/Out Animation
+
+[**📁 View on CodePen**](https://codepen.io/lottiefiles/pen/VYYRYNM/28e5e6c78dd9667ad0674758c84ca0be)
 
 Create smooth hover animations with forward and reverse playback:
 
@@ -284,6 +288,8 @@ dotLottie.addEventListener("load", () => {
 ```
 
 ### Example 3: Hold Button Animation
+
+[**📁 View on CodePen**](https://codepen.io/lottiefiles/pen/YPPbNvB/df7c12aa7e406a0008983a3222f3b442)
 
 Press and hold interaction with forward/reverse animation:
 
@@ -380,6 +386,8 @@ dotLottie.addEventListener("load", () => {
 
 ### Example 4: Cursor Position Control
 
+[**📁 View on CodePen**](https://codepen.io/lottiefiles/pen/pvvmePa/8337894cf6115c5702546298e2b8b5e2)
+
 Animation controlled by cursor position across the screen:
 
 ```javascript
@@ -447,6 +455,8 @@ dotLottie.addEventListener("load", () => {
 ```
 
 ### Example 5: Scroll Progress Animation
+
+[**📁 View on CodePen**](https://codepen.io/lottiefiles/pen/xbbNgea/0ebff1c385c75888b2b8a253de6b2436)
 
 Animation synchronized with page scroll position:
 
@@ -516,6 +526,8 @@ dotLottie.addEventListener("load", () => {
 ```
 
 ### Example 6: Theme Cycling Animation
+
+[**📁 View on CodePen**](https://codepen.io/lottiefiles/pen/PwwvJpQ/963476869ca2db01926b4b3a7c297d49)
 
 Automatic theme switching with completion events:
 
@@ -645,6 +657,8 @@ dotLottie.addEventListener("load", () => {
 ```
 
 ### Example 7: Interactive Emoji Rating
+
+[**📁 View on CodePen**](https://codepen.io/lottiefiles/pen/yyywYbP/015eb4be824d56dacbb673b7bbbee395)
 
 Smooth transitions between different animation segments using tweened transitions:
 
@@ -855,6 +869,8 @@ dotLottie.addEventListener("load", () => {
 
 ### Example 8: Audio Reactive Animation
 
+[**📁 View on CodePen**](https://codepen.io/lottiefiles/pen/OPPKJvd)
+
 Animation that responds to microphone input:
 
 ```javascript
@@ -934,6 +950,8 @@ dotLottie.addEventListener("load", async () => {
 ```
 
 ### Example 9: Device Orientation Control (Mobile)
+
+[**📁 View on CodePen**](https://codepen.io/lottiefiles/pen/WbbqBPa) *(Android mobile only)*
 
 Animation controlled by device tilt (mobile devices):
 
