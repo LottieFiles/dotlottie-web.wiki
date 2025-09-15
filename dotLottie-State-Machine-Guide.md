@@ -29,7 +29,13 @@ const dotLottie = new DotLottie({
   canvas,
   src: 'path/to/interactive-animation.lottie', // Contains state machine
   autoplay: true,
-  loop: true
+  loop: true,
+  stateMachineConfig: {
+    openUrlPolicy: {
+      requireUserInteraction: true,
+      whitelist: ['https://trusted-site.com']
+    }
+  }
 });
 ```
 
@@ -54,6 +60,14 @@ dotLottie.addEventListener('load', () => {
 ### State Machine Control
 
 ```javascript
+// Configure security policy (can be set at creation or runtime)
+dotLottie.stateMachineSetConfig({
+  openUrlPolicy: {
+    requireUserInteraction: true, // Require user action before opening URLs
+    whitelist: ['*.lottiefiles.com/*', 'https://myapp.com'] // Allowed URL patterns
+  }
+});
+
 // Load and start
 dotLottie.stateMachineLoad('button-interaction');
 dotLottie.stateMachineStart();
@@ -1180,6 +1194,9 @@ dotLottie.stateMachineLoad(stateMachineId: string): boolean
 dotLottie.stateMachineStart(): boolean
 dotLottie.stateMachineStop(): boolean
 
+// Configuration
+dotLottie.stateMachineSetConfig(config: StateMachineConfig | null): void
+
 // Status and information
 dotLottie.stateMachineGetStatus(): string
 dotLottie.stateMachineGetCurrentState(): string
@@ -1187,6 +1204,45 @@ dotLottie.stateMachineGetActiveId(): string
 
 // State control
 dotLottie.stateMachineOverrideState(state: string, immediate: boolean): boolean
+```
+
+#### StateMachineConfig Options
+
+```typescript
+interface StateMachineConfig {
+  openUrlPolicy?: {
+    requireUserInteraction?: boolean; // Default: true
+    whitelist?: string[];             // Default: [] (blocks all URLs)
+  };
+}
+```
+
+**OpenURL Policy Controls:**
+- `requireUserInteraction`: When `true`, URLs only open after user actions (clicks, etc.)
+- `whitelist`: Array of allowed URL patterns. Supports wildcards (`*`), empty array blocks all URLs
+
+**URL Pattern Examples:**
+```javascript
+// Security configurations
+const configs = {
+  // Block all URLs
+  strict: { openUrlPolicy: { whitelist: [] } },
+
+  // Allow specific domains
+  selective: {
+    openUrlPolicy: {
+      whitelist: ['https://myapp.com', '*.lottiefiles.com/*']
+    }
+  },
+
+  // Development (less secure)
+  permissive: {
+    openUrlPolicy: {
+      requireUserInteraction: false,
+      whitelist: ['*']
+    }
+  }
+};
 ```
 
 ### Input Management
