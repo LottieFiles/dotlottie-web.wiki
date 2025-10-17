@@ -131,19 +131,19 @@ dotLottie.addEventListener("load", () => {
 ```javascript
 // Listen for state changes
 dotLottie.addEventListener('stateMachineStateEntered', (event) => {
-  console.log('Entered state:', event.data.state);
+  console.log('Entered state:', event.state);
 });
 
 dotLottie.addEventListener('stateMachineStateExit', (event) => {
-  console.log('Exited state:', event.data.state);
+  console.log('Exited state:', event.state);
 });
 
 // Listen for custom events from the state machine
 dotLottie.addEventListener('stateMachineCustomEvent', (event) => {
-  console.log('Custom event:', event.data.value);
-  
+  console.log('Custom event:', event.eventName);
+
   // Example: Handle different custom events
-  switch (event.data.value) {
+  switch (event.eventName) {
     case 'button_clicked':
       showNotification('Button was clicked!');
       break;
@@ -155,7 +155,7 @@ dotLottie.addEventListener('stateMachineCustomEvent', (event) => {
 
 // Listen for input value changes
 dotLottie.addEventListener('stateMachineNumericInputValueChange', (event) => {
-  console.log(`Input ${event.data.inputName} changed to ${event.data.value}`);
+  console.log(`Input ${event.inputName} changed from ${event.oldValue} to ${event.newValue}`);
 });
 ```
 
@@ -1072,12 +1072,12 @@ function InteractiveAnimation() {
 
     // Listen for state changes
     const handleStateChange = (event) => {
-      setCurrentState(event.data.state);
+      setCurrentState(event.state);
     };
 
     const handleCounterChange = (event) => {
-      if (event.data.inputName === 'counter') {
-        setCounter(event.data.value);
+      if (event.inputName === 'counter') {
+        setCounter(event.newValue);
       }
     };
 
@@ -1164,7 +1164,7 @@ const onLoad = () => {
 
   // Listen for events
   dotLottie.addEventListener('stateMachineStateEntered', (event) => {
-    currentState.value = event.data.state;
+    currentState.value = event.state;
   });
 };
 
