@@ -1,7 +1,4 @@
-# dotLottie State Machine Guide
-
-> **⚠️ Experimental Feature**  
-> Interactive animations and state machines are experimental features in dotLottie. APIs may change in future versions. Use with caution in production environments.
+# dotLottie State Machines
 
 This guide shows you how to create interactive dotLottie animations using the `@lottiefiles/dotlottie-web` package. Learn to build rich, interactive experiences with user inputs, animation controls, and dynamic behaviors.
 
